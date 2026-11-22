@@ -451,6 +451,22 @@
         "type": "github"
       }
     },
+    "modern-web-guidance-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794841069,
+        "narHash": "sha256-6AKPHsrv7uP0clLZaezrCP8lHXY5EB0hJwQ3gnk4+UI=",
+        "owner": "GoogleChrome",
+        "repo": "modern-web-guidance",
+        "rev": "64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65",
+        "type": "github"
+      },
+      "original": {
+        "owner": "GoogleChrome",
+        "repo": "modern-web-guidance",
+        "type": "github"
+      }
+    },
     "nix": {
       "inputs": {
         "bdwgc": "bdwgc",
@@ -674,6 +690,7 @@
         "improve-skills": "improve-skills",
         "leaf": "leaf",
         "mattpocock-skills": "mattpocock-skills",
+        "modern-web-guidance-skills": "modern-web-guidance-skills",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",
         "nixpkgs-unstable": "nixpkgs-unstable",

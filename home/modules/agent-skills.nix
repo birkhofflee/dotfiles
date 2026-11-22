@@ -62,6 +62,7 @@ in
       firecrawl = sourceInSkills "firecrawl-skills";
       tw-formal-writing = sourceInSkills "tw-formal-writing-skills";
       security-audit = sourceInSkills "security-audit-skill";
+      modern-web-guidance = sourceInSkills "modern-web-guidance-skills";
       paper-search.input = "paper-search-mcp";
       experiment-agent.input = "experiment-agent-skill";
     };
@@ -79,6 +80,8 @@ in
       "firecrawl-research-papers" # firecrawl/firecrawl-workflows
       "tw-formal-writing" # Imbad0202/tw-formal-writing
       "security-audit" # cloudflare/security-audit-skill
+      # GoogleChrome/modern-web-guidance; its chrome-extensions skill is left out.
+      "modern-web-guidance"
     ];
 
     skills.explicit = {
