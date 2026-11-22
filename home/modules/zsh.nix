@@ -54,7 +54,7 @@ in
       docs = "$HOME/Documents";
       infra = "$HOME/Documents/Infra";
       nix = "$HOME/.config/dotfiles";
-      dev = "$HOME/dev";
+      dev = "$HOME/Developer";
     }
     // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
       infra = "$HOME/Documents/Infrastructure";
