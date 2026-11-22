@@ -419,6 +419,22 @@
         "type": "github"
       }
     },
+    "leaf": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795206206,
+        "narHash": "sha256-lKQTYqkG/DPk6jorMa0N6h54H+guchCDRmw1CPFz+kA=",
+        "owner": "DeepanshuMishraa",
+        "repo": "leaf",
+        "rev": "b9fa2a1b1b2271725b7d3cb02d04e79c5c16ed05",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DeepanshuMishraa",
+        "repo": "leaf",
+        "type": "github"
+      }
+    },
     "mattpocock-skills": {
       "flake": false,
       "locked": {
@@ -656,6 +672,7 @@
         "helix": "helix",
         "home-manager": "home-manager",
         "improve-skills": "improve-skills",
+        "leaf": "leaf",
         "mattpocock-skills": "mattpocock-skills",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",

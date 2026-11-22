@@ -57,6 +57,14 @@
     claude-code-nix.url = "github:sadjow/claude-code-nix";
     claude-code-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
+    # leaf (https://leaf.dipxsy.app): terminal reader for PDFs, markdown and web
+    # articles. Not in nixpkgs; built from upstream's package.nix in the
+    # custom-packages overlay, so its own nixpkgs pin is never fetched.
+    leaf = {
+      url = "github:DeepanshuMishraa/leaf";
+      flake = false;
+    };
+
     # Prebuilt Rex (https://www.superlogical.com/rex/docs/linux/installation).
     # There's no stable channel yet; snapshot is what the Mac app tracks.
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
@@ -191,6 +199,7 @@
             inherit (inputs) secrets;
           };
           commit-mono-nf = prev.callPackage ./packages/fonts/commit-mono-nf.nix { };
+          leaf = prev.callPackage "${inputs.leaf}/package.nix" { };
           supercharge = prev.callPackage "${inputs.secrets}/packages/supercharge.nix" { };
         };
 

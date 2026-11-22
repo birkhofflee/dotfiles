@@ -224,6 +224,9 @@ in
     # Notifications
     noti # https://github.com/variadico/noti
 
+    # Reading
+    leaf # https://github.com/DeepanshuMishraa/leaf (PDFs, markdown, web articles in the terminal)
+
     # Misc
     # cowsay
     # lolcat
