@@ -27,6 +27,13 @@
 
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
+    # TEMPORARY: marksman from a nixpkgs whose dotnet 9 is on cache.nixos.org
+    # for aarch64-darwin. At 619c39f it isn't, and marksman pulls in a
+    # from-source .NET build. Remove this input and the `marksman` line in the
+    # custom-packages overlay once the current nixpkgs-unstable's marksman
+    # substitutes on darwin.
+    nixpkgs-marksman.url = "github:NixOS/nixpkgs/93a9ed0a866099a230ed5146a5bb7d16fd5c9b14";
+
     deploy-rs.url = "github:serokell/deploy-rs";
     deploy-rs.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
@@ -203,7 +210,14 @@
             inherit (inputs) secrets;
           };
           commit-mono-nf = prev.callPackage ./packages/fonts/commit-mono-nf.nix { };
-          leaf = prev.callPackage "${inputs.leaf}/package.nix" { };
+          # Upstream's package.nix omits sqlite, and the darwin link step fails
+          # with `ld: library not found for -lsqlite3` despite rusqlite's
+          # `bundled` feature. Drop this once upstream adds it.
+          leaf = (prev.callPackage "${inputs.leaf}/package.nix" { }).overrideAttrs (old: {
+            buildInputs = (old.buildInputs or [ ]) ++ [ prev.sqlite ];
+          });
+          # TEMPORARY: see the nixpkgs-marksman input.
+          inherit (inputs.nixpkgs-marksman.legacyPackages.${prev.stdenv.hostPlatform.system}) marksman;
           supercharge = prev.callPackage "${inputs.secrets}/packages/supercharge.nix" { };
         };
 
