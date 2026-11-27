@@ -3,7 +3,8 @@
 # Targets use the `link` structure, so home.file adds one symlink per skill and
 # the directories stay shared. The tree structures rsync --delete the whole
 # destination, which would remove Rex's stub (`rex skill setup` owns
-# */skills/rex) and home-manager's plugins in .claude/skills.
+# */skills/rex), terminal-browser's self-linked */skills/terminal-browser
+# and home-manager's plugins in .claude/skills.
 #
 # ~/.agents/skills is read by Codex, Cursor and Gemini CLI; Claude
 # Code only reads ~/.claude/skills.

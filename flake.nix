@@ -218,6 +218,7 @@
           });
           # TEMPORARY: see the nixpkgs-marksman input.
           inherit (inputs.nixpkgs-marksman.legacyPackages.${prev.stdenv.hostPlatform.system}) marksman;
+          terminal-browser = prev.callPackage ./packages/terminal-browser.nix { };
           supercharge = prev.callPackage "${inputs.secrets}/packages/supercharge.nix" { };
         };
 

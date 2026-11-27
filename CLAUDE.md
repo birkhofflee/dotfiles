@@ -65,6 +65,7 @@ their next `just sync-dotfiles`.
 ├── packages/              # Custom Nix derivations (exposed via custom-packages / python-llm-plugins overlays)
 │   ├── age-with-plugins.nix           # age + age-plugin-1p wrapper with umask fix
 │   ├── llm-mlx.nix                    # llm-mlx python package (Darwin only)
+│   ├── terminal-browser.nix           # Prebuilt terminal-browser bundle (aarch64-darwin)
 │   ├── fonts/                         # berkeley-mono(-variable) (secrets-sourced), commit-mono-nf (public release)
 │   ├── impbcopy/                      # macOS ObjC tool: copy images to clipboard (used by impaste)
 │   └── ocr/                           # macOS Swift Vision-framework OCR CLI
@@ -80,7 +81,7 @@ The repository uses a flake-based architecture defined in `flake.nix`:
 - **nixpkgs**: `nixpkgs-unstable` is what every host and `pkgs` use.
 - **Overlays system** (all defined in `flake.nix`, applied via `overlaysList` in `mkSystem`): Provides custom packages
   - `claude-code`: `claude-code-nix` overlay (tracks latest Claude Code)
-  - `custom-packages`: Local derivations in `packages/` — `age-with-plugins`, the fonts (`berkeley-mono`, `berkeley-mono-variable`, `commit-mono-nf`), and `supercharge` (from the `secrets` input)
+  - `custom-packages`: Local derivations in `packages/` — `age-with-plugins`, the fonts (`berkeley-mono`, `berkeley-mono-variable`, `commit-mono-nf`), `terminal-browser` (prebuilt, aarch64-darwin), and `supercharge` (from the `secrets` input)
   - `python-llm-plugins`: Extends `pythonPackagesExtensions` with `llm-mlx` (Darwin only)
 - **lib/mksystem.nix**: Helper function that simplifies creating system configurations for both Darwin and NixOS
 - **devShells.default**: Available via `nix develop` - provides `just`, `nh`, `cachix`, `attic-client`, `agenix`, `ssh-copy-id`, `deploy-rs`, and `nixfmt-tree`; sets `NH_FLAKE="."`
@@ -272,7 +273,7 @@ Skills are managed by [agent-skills-nix](https://github.com/Kyure-A/agent-skills
 2. **Your own skills**: add a source with `path = ./skills`, then keep them in `home/modules/skills/<name>/SKILL.md`.
 3. **Suites that need their repo root** (commands, agents, hooks, shared files): add a `flake = false` input and link it with `home.file.".claude/skills/<name>".source`, as `academic-research-skills` does. agent-skills-nix copies only the skill directory. Avoid `programs.claude-code.plugins` for a plugin whose manifest declares component paths (`skills`, `commands`, `monitors` and so on) or that ships a hooks module: it wraps the plugin in per-entry symlinks, and Claude Code refuses those paths with "Path escapes plugin directory". Run `claude plugin list` to see this, since a normal session stays silent about it. Tracked in [home-manager#9906](https://github.com/nix-community/home-manager/issues/9906).
 
-The targets deliberately use the `link` structure. The tree structures run `rsync --delete` on the destination, which would remove two things that live alongside the managed skills: Rex's stub in `~/.claude/skills/rex` and `~/.agents/skills/rex` (owned by `rex skill setup`), and home-manager's plugins in `~/.claude/skills`, including `claude-code-home-manager`, which carries the MCP servers.
+The targets deliberately use the `link` structure. The tree structures run `rsync --delete` on the destination, which would remove three things that live alongside the managed skills: Rex's stub in `~/.claude/skills/rex` and `~/.agents/skills/rex` (owned by `rex skill setup`), terminal-browser's `*/skills/terminal-browser` links (which it re-creates on first run after each upgrade), and home-manager's plugins in `~/.claude/skills`, including `claude-code-home-manager`, which carries the MCP servers.
 
 Plugin skills (Figma, Vercel and so on) are outside this: they stay under `claude plugin`.
 
