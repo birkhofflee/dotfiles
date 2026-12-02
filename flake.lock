@@ -419,22 +419,6 @@
         "type": "github"
       }
     },
-    "leaf": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795206206,
-        "narHash": "sha256-lKQTYqkG/DPk6jorMa0N6h54H+guchCDRmw1CPFz+kA=",
-        "owner": "DeepanshuMishraa",
-        "repo": "leaf",
-        "rev": "b9fa2a1b1b2271725b7d3cb02d04e79c5c16ed05",
-        "type": "github"
-      },
-      "original": {
-        "owner": "DeepanshuMishraa",
-        "repo": "leaf",
-        "type": "github"
-      }
-    },
     "mattpocock-skills": {
       "flake": false,
       "locked": {
@@ -561,22 +545,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-marksman": {
-      "locked": {
-        "lastModified": 1795249095,
-        "narHash": "sha256-8JDgyVvWUZg5m9hNlL8Ge9aT647ng3Ukc8NPMiKNTPQ=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "93a9ed0a866099a230ed5146a5bb7d16fd5c9b14",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "93a9ed0a866099a230ed5146a5bb7d16fd5c9b14",
-        "type": "github"
-      }
-    },
     "nixpkgs-regression": {
       "locked": {
         "lastModified": 1643052045,
@@ -595,11 +563,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1795371335,
-        "narHash": "sha256-oa2P5WZer1A4wuhatl92JyHHEjrrOdIyuvTuI5LUi9Q=",
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
         "type": "github"
       },
       "original": {
@@ -720,12 +688,10 @@
         "helix": "helix",
         "home-manager": "home-manager",
         "improve-skills": "improve-skills",
-        "leaf": "leaf",
         "mattpocock-skills": "mattpocock-skills",
         "modern-web-guidance-skills": "modern-web-guidance-skills",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",
-        "nixpkgs-marksman": "nixpkgs-marksman",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "paper-search-mcp": "paper-search-mcp",
         "rex": "rex",

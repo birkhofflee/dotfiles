@@ -225,7 +225,6 @@ in
     noti # https://github.com/variadico/noti
 
     # Reading
-    leaf # https://github.com/DeepanshuMishraa/leaf (PDFs, markdown, web articles in the terminal)
 
     # Browsing
     terminal-browser # https://terminal-browser.sh (browser in a terminal pane; splits Rex panes)
