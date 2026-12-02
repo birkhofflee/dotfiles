@@ -186,6 +186,25 @@
       );
       eachSystem = f: mapAttrs (_: f) perSystem;
 
+      # deploy-rs's `lib`, but built on nixpkgs' deploy-rs package instead of
+      # the flake's own, so activation pulls from cache.nixos.org rather than
+      # compiling deploy-rs. Upstream's recommended pattern:
+      # https://github.com/serokell/deploy-rs#overall-usage
+      deployLib =
+        system:
+        (import inputs.nixpkgs-unstable {
+          inherit system;
+          overlays = [
+            inputs.deploy-rs.overlays.default
+            (_: super: {
+              deploy-rs = {
+                inherit (perSystem.${system}.pkgs) deploy-rs;
+                inherit (super.deploy-rs) lib;
+              };
+            })
+          ];
+        }).deploy-rs.lib;
+
     in
     {
       overlays = {
@@ -294,7 +313,7 @@
           sshUser = "ale";
           user = "root";
           remoteBuild = true;
-          path = inputs.deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.nixos-desktop-01;
+          path = (deployLib "x86_64-linux").activate.nixos self.nixosConfigurations.nixos-desktop-01;
         };
       };
 
