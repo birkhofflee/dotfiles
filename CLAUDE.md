@@ -65,7 +65,7 @@ their next `just sync-dotfiles`.
 ├── packages/              # Custom Nix derivations (exposed via custom-packages / python-llm-plugins overlays)
 │   ├── age-with-plugins.nix           # age + age-plugin-1p wrapper with umask fix
 │   ├── llm-mlx.nix                    # llm-mlx python package (Darwin only)
-│   ├── terminal-browser.nix           # Prebuilt terminal-browser bundle (aarch64-darwin)
+│   ├── terminal-browser.nix           # Prebuilt terminal-browser bundle (aarch64-darwin, x86_64-linux)
 │   ├── fonts/                         # berkeley-mono(-variable) (secrets-sourced), commit-mono-nf (public release)
 │   ├── impbcopy/                      # macOS ObjC tool: copy images to clipboard (used by impaste)
 │   └── ocr/                           # macOS Swift Vision-framework OCR CLI
@@ -81,7 +81,7 @@ The repository uses a flake-based architecture defined in `flake.nix`:
 - **nixpkgs**: `nixpkgs-unstable` is what every host and `pkgs` use.
 - **Overlays system** (all defined in `flake.nix`, applied via `overlaysList` in `mkSystem`): Provides custom packages
   - `claude-code`: `claude-code-nix` overlay (tracks latest Claude Code)
-  - `custom-packages`: Local derivations in `packages/` — `age-with-plugins`, the fonts (`berkeley-mono`, `berkeley-mono-variable`, `commit-mono-nf`), `terminal-browser` (prebuilt, aarch64-darwin), and `supercharge` (from the `secrets` input)
+  - `custom-packages`: Local derivations in `packages/` — `age-with-plugins`, the fonts (`berkeley-mono`, `berkeley-mono-variable`, `commit-mono-nf`), `terminal-browser` (prebuilt; aarch64-darwin and x86_64-linux), and `supercharge` (from the `secrets` input)
   - `python-llm-plugins`: Extends `pythonPackagesExtensions` with `llm-mlx` (Darwin only)
 - **lib/mksystem.nix**: Helper function that simplifies creating system configurations for both Darwin and NixOS
 - **devShells.default**: Available via `nix develop` - provides `just`, `nh`, `cachix`, `attic-client`, `agenix`, `ssh-copy-id`, `deploy-rs`, and `nixfmt-tree`; sets `NH_FLAKE="."`
