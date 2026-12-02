@@ -23,6 +23,11 @@
           "/run/current-system/sw/bin/op-ssh-sign";
     };
     commit.gpgsign = lib.mkForce true;
+
+    # Fetch GitHub over SSH, authenticated by the agent above. Only on hosts
+    # with that agent: elsewhere (nixos-server-01, attic, WSL) there is no key
+    # to offer, and the rewrite broke every https clone, lazy.nvim's included.
+    url."git@github.com:".insteadOf = "https://github.com/";
   };
 
   # SSH agent
