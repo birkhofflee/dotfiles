@@ -8,13 +8,14 @@
 {
   options.dotfiles.neovim.mutableConfig = lib.mkOption {
     type = lib.types.bool;
-    default = true;
+    default = false;
     description = ''
       Link ~/.config/nvim to the repo checkout at ~/.config/dotfiles, so
-      lazy.nvim can write lazy-lock.json / lazyvim.json back into git. Disable
-      on hosts applied straight from a `github:` flake ref with no checkout
-      (e.g. WSL), where that symlink would dangle; the config is then a
-      read-only store copy and lazy.lua keeps the lockfile in stdpath("data").
+      lazy.nvim can write lazy-lock.json / lazyvim.json back into git. Enable
+      only on hosts that actually have that checkout (AlexMBP); everywhere
+      else (deployed remotely, or applied from a `github:` ref) the symlink
+      would dangle. When off, the config is a read-only store copy and
+      lazy.lua keeps the lockfile in stdpath("data").
     '';
   };
 

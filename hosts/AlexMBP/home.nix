@@ -18,6 +18,10 @@
     ./packages/user-packages.nix
   ];
 
+  # The one host with a ~/.config/dotfiles checkout: link LazyVim to it so
+  # lazy.nvim's lockfile updates land in git.
+  dotfiles.neovim.mutableConfig = true;
+
   # Expressions like $HOME are expanded by the shell.
   # However, since expressions like ~ or * are escaped,
   # they will end up in the PATH verbatim.
