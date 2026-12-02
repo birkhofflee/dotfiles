@@ -233,19 +233,18 @@ echo "trusted-users = root $USER" | sudo tee -a /etc/nix/nix.custom.conf
 sudo systemctl restart nix-daemon
 
 # Activate the configuration
-nix run nixpkgs#nh -- home switch github:birkhofflee/dotfiles -c ale@wsl --no-nom -- --refresh
+nix run nixpkgs#nh -- home switch github:birkhofflee/dotfiles -c ale@wsl -- --refresh
 
 # home-manager can't change the login shell outside NixOS
 command -v zsh | sudo tee -a /etc/shells
 chsh -s "$(command -v zsh)"
 ```
 
-Afterwards, `nh` is installed by the config itself, so updates are just `nh home switch github:birkhofflee/dotfiles -c ale@wsl --no-nom -- --refresh`.
+Afterwards, `nh` is installed by the config itself, so updates are just `nh home switch github:birkhofflee/dotfiles -c ale@wsl -- --refresh`.
 
 Notes:
 
 * `--refresh` makes Nix re-fetch the repo; otherwise a `github:` flake ref is cached for up to an hour and a freshly pushed commit is silently ignored.
-* `--no-nom` works around [nix-output-monitor#320](https://github.com/maralorn/nix-output-monitor/issues/320) (nom 2.2.0 can't parse Determinate Nix's newer log events). The fix is merged upstream but unreleased; drop the flag once nixpkgs ships a newer nom.
 * If activation fails with `Existing file ... would be clobbered`, move that file out of the way (or pass `-b backup`), after checking it isn't something the host needs.
 
 </details>
