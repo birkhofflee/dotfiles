@@ -72,6 +72,13 @@
       flake = false;
     };
 
+    # rex-typst: live Typst preview in a Rex pane. Built with the pinned nixpkgs
+    # Rust toolchain in the custom-packages overlay.
+    rex-typst = {
+      url = "github:CiaranMcDonnell/rex-typst";
+      flake = false;
+    };
+
     # Prebuilt Rex (https://www.superlogical.com/rex/docs/linux/installation).
     # There's no stable channel yet; snapshot is what the Mac app tracks.
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
@@ -218,6 +225,7 @@
           });
           # TEMPORARY: see the nixpkgs-marksman input.
           inherit (inputs.nixpkgs-marksman.legacyPackages.${prev.stdenv.hostPlatform.system}) marksman;
+          rex-typst = prev.callPackage ./packages/rex-typst.nix { src = inputs.rex-typst; };
           terminal-browser = prev.callPackage ./packages/terminal-browser.nix { };
           supercharge = prev.callPackage "${inputs.secrets}/packages/supercharge.nix" { };
         };

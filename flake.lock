@@ -686,6 +686,22 @@
         "url": "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
       }
     },
+    "rex-typst": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794857935,
+        "narHash": "sha256-16DoWnuZ/V3mWxgNQ8O6D3TTakaMPjvROA/EYlS6V+0=",
+        "owner": "CiaranMcDonnell",
+        "repo": "rex-typst",
+        "rev": "46232020a090c8f9de9271620e6000af3d3fdb0c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "CiaranMcDonnell",
+        "repo": "rex-typst",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "academic-research-skills": "academic-research-skills",
@@ -713,6 +729,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "paper-search-mcp": "paper-search-mcp",
         "rex": "rex",
+        "rex-typst": "rex-typst",
         "secrets": "secrets",
         "security-audit-skill": "security-audit-skill",
         "seedex-skills": "seedex-skills",

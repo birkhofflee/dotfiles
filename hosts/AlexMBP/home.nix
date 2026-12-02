@@ -14,6 +14,7 @@
     ../../home/modules/1password.nix
     ../../home/modules/ghostty.nix
     ../../home/modules/mergiraf.nix
+    ../../home/modules/rex-typst.nix
     ./packages/user-packages.nix
   ];
 
