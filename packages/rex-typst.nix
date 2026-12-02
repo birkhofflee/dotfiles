@@ -7,6 +7,7 @@
   stdenv,
   rustPlatform,
   pkg-config,
+  makeWrapper,
   openssl,
   src,
 }:
@@ -20,11 +21,18 @@ rustPlatform.buildRustPackage {
 
   # typst-kit's package downloader goes through native-tls, which is OpenSSL
   # on Linux and Security.framework on darwin.
-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
+  nativeBuildInputs = [ makeWrapper ] ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
 
+  # rex-typst runs the bare `rex` CLI to find the editor's process and jump it.
+  # The Lua module starts it from the login environment, and on macOS `rex`
+  # lives in the Rex app bundle, which only interactive shells add to PATH.
+  # Without it the editor is invisible: no Neovim link, no click-to-jump.
+  # Rex exports the bundle's directory as REX_BIN_DIR to every block.
   postInstall = ''
     install -Dm644 rex/rex-typst.lua $out/share/rex-typst/rex-typst.lua
+    wrapProgram $out/bin/rex-typst \
+      --run 'if [ -n "''${REX_BIN_DIR:-}" ]; then PATH="$REX_BIN_DIR:$PATH"; fi'
   '';
 
   meta = {
