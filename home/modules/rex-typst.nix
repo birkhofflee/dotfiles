@@ -7,7 +7,9 @@
 # writes nixos-server-01's. Either way it needs:
 #
 #   require("rex-typst").setup{ bin = "<path to rex-typst>" }
-#   rex.bind("ctrl+space>t", "typst_toggle")
+#
+# No key is bound; run the actions from the command palette (under Typst) or
+# with `rex do typst_toggle`.
 { pkgs, ... }:
 {
   home.packages = [ pkgs.rex-typst ];
