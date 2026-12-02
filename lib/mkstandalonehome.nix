@@ -38,7 +38,7 @@ inputs.home-manager.lib.homeManagerConfiguration {
         # systemd expands %H to the box's hostname when the service starts, so
         # the node follows it. Each name has its own saved identity: renaming
         # the box enrolls a new node that has to sign in again.
-        tailscale.hostname = "%H";
+        tailscale.hostname = nixpkgs.lib.mkDefault "%H";
       };
       # programs.ssh isn't managed here, and the distro's rex package
       # already installs the guard in /etc/ssh/ssh_config.d.

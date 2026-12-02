@@ -269,7 +269,11 @@
               # comes from the tailnet ACLs, which allowTailnetMembers defers to
               # (the module asserts it whenever tags are set). Tags only apply
               # on the node's first enrollment.
+              # The box's hostname is plain "wsl"; the Rex host entry expects
+              # wsl-rex.<tailnet>.ts.net, and a tagged node takes its name from
+              # the hostname it reports, so pin it.
               services.rex.tailscale = {
+                hostname = "wsl-rex";
                 allowTailnetMembers = true;
                 advertiseTags = [ "tag:homelab" ];
               };
