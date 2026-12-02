@@ -104,10 +104,6 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
-    firecrawl-skills = {
-      url = "github:firecrawl/firecrawl-workflows";
-      flake = false;
-    };
     paper-search-mcp = {
       url = "github:openags/paper-search-mcp";
       flake = false;

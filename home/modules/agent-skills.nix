@@ -30,12 +30,7 @@ in
   # base (mkSystem, standalone WSL, the Homelab and Proxy repos) gets the option.
   imports = [ inputs.agent-skills.homeManagerModules.default ];
 
-  # firecrawl-research-papers drives the Research Index through this CLI, which
-  # reads FIRECRAWL_API_KEY from secrets/mcp-env.age.
-  home.packages = [
-    paper-search
-    pkgs.firecrawl-cli
-  ];
+  home.packages = [ paper-search ];
 
   # Installed as a plugin, not through agent-skills: its skills read shared/ and
   # scripts/ at the repo root, and its commands, agents and hooks are wired by
@@ -60,7 +55,6 @@ in
       vocabulary = sourceInSkills "vocabulary-skills";
       find-skills = sourceInSkills "find-skills";
       mattpocock = sourceInSkills "mattpocock-skills";
-      firecrawl = sourceInSkills "firecrawl-skills";
       tw-formal-writing = sourceInSkills "tw-formal-writing-skills";
       security-audit = sourceInSkills "security-audit-skill";
       modern-web-guidance = sourceInSkills "modern-web-guidance-skills";
@@ -78,7 +72,6 @@ in
 
     skills.enable = [
       "spark" # wishworldbetter/seedex-skills
-      "firecrawl-research-papers" # firecrawl/firecrawl-workflows
       "tw-formal-writing" # Imbad0202/tw-formal-writing
       "security-audit" # cloudflare/security-audit-skill
       # GoogleChrome/modern-web-guidance; its chrome-extensions skill is left out.

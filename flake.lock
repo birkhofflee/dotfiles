@@ -235,22 +235,6 @@
         "type": "github"
       }
     },
-    "firecrawl-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792366790,
-        "narHash": "sha256-YPNr2NpDk51EzliKChK729A0EbClGn0uKHWt/qMgKTE=",
-        "owner": "firecrawl",
-        "repo": "firecrawl-workflows",
-        "rev": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "firecrawl",
-        "repo": "firecrawl-workflows",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -682,7 +666,6 @@
         "emil-skills": "emil-skills",
         "experiment-agent-skill": "experiment-agent-skill",
         "find-skills": "find-skills",
-        "firecrawl-skills": "firecrawl-skills",
         "git-hooks": "git-hooks",
         "hallmark-skills": "hallmark-skills",
         "helix": "helix",
