@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
   programs.starship = {
     enable = true;
@@ -51,6 +51,14 @@
         "$line_break"
         "$character"
       ];
+
+      # Starship hides user@host unless SSH_* is set, but Rex sessions don't
+      # set it, so a remote box looks like a local shell. Always show which
+      # machine this is on every Linux host (WSL, nixos-desktop-01, and the
+      # Homelab/Proxy hosts that import this module). The Mac is the local
+      # machine, so it keeps the default.
+      username = lib.mkIf pkgs.stdenv.hostPlatform.isLinux { show_always = true; };
+      hostname = lib.mkIf pkgs.stdenv.hostPlatform.isLinux { ssh_only = false; };
 
       directory = {
         style = "blue";
