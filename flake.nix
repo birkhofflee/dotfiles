@@ -263,6 +263,18 @@
         "ale@wsl" = {
           system = "x86_64-linux";
           user = "ale";
+          extraModules = [
+            {
+              # Enroll as tag:homelab. A tagged node has no owner, so access
+              # comes from the tailnet ACLs, which allowTailnetMembers defers to
+              # (the module asserts it whenever tags are set). Tags only apply
+              # on the node's first enrollment.
+              services.rex.tailscale = {
+                allowTailnetMembers = true;
+                advertiseTags = [ "tag:homelab" ];
+              };
+            }
+          ];
         };
         "user@ubuntu-utm" = {
           system = "aarch64-linux";
