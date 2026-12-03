@@ -18,8 +18,8 @@ in
   programs.claude-code = {
     enable = true;
 
-    # Pull in shared servers from programs.mcp.servers (mcp.nix)
-    enableMcpIntegration = true;
+    # Managed in claude.ai
+    enableMcpIntegration = false;
 
     # Merge `settings` into the existing settings.json at activation instead
     # of replacing it with a read-only store symlink: Claude Code writes to

@@ -20,12 +20,6 @@ in
     };
   };
 
-  # Claude Code expands `${VAR}` in .mcp.json at launch
-  programs.claude-code.mcpServers.github = {
-    url = githubUrl;
-    headers.Authorization = "Bearer \${GITHUB_MCP_PAT}";
-  };
-
   # OpenCode expands `{env:VAR}` in opencode.json at launch
   programs.opencode.settings.mcp.github = {
     type = "remote";
