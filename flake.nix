@@ -116,10 +116,6 @@
       url = "github:cloudflare/security-audit-skill";
       flake = false;
     };
-    experiment-agent-skill = {
-      url = "github:Imbad0202/experiment-agent";
-      flake = false;
-    };
     modern-web-guidance-skills = {
       url = "github:GoogleChrome/modern-web-guidance";
       flake = false;

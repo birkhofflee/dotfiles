@@ -203,22 +203,6 @@
         "type": "github"
       }
     },
-    "experiment-agent-skill": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793774628,
-        "narHash": "sha256-oYTUl/ISbWICbOxrRoDXQNX+IPKl236qpxWfSkTjElk=",
-        "owner": "Imbad0202",
-        "repo": "experiment-agent",
-        "rev": "3b788b750081e8423f72e9bb99a9d1e25ea903c4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Imbad0202",
-        "repo": "experiment-agent",
-        "type": "github"
-      }
-    },
     "find-skills": {
       "flake": false,
       "locked": {
@@ -664,7 +648,6 @@
         "deploy-rs": "deploy-rs",
         "determinate": "determinate",
         "emil-skills": "emil-skills",
-        "experiment-agent-skill": "experiment-agent-skill",
         "find-skills": "find-skills",
         "git-hooks": "git-hooks",
         "hallmark-skills": "hallmark-skills",
