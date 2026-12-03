@@ -15,7 +15,7 @@
     ./modules/bat.nix
     ./modules/bottom.nix
     ./modules/btop.nix
-    ./modules/claude.nix
+    ./modules/claude
     ./modules/codex.nix
     ./modules/delta.nix
     ./modules/direnv.nix
