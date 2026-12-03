@@ -1,10 +1,12 @@
-# Shared MCP servers, consumed by claude-code via enableMcpIntegration.
+# Shared MCP servers, consumed by Claude Code and OpenCode via enableMcpIntegration.
 #
-# Servers requiring auth tokens are declared on claude-code below instead of in
-# programs.mcp, because headers are copied verbatim and need Claude Code's
-# variable syntax. The tokens live in secrets/mcp-env.age (agenix), decrypted to
-# ~/.config/mcp/secrets.env on AlexMBP and exported by zsh.
+# Each client uses its own variable syntax for auth headers. The tokens live in
+# secrets/mcp-env.age (agenix), decrypted to ~/.config/mcp/secrets.env on AlexMBP
+# and exported by zsh.
 { lib, pkgs, ... }:
+let
+  githubUrl = "https://api.githubcopilot.com/mcp";
+in
 {
   programs.mcp = {
     enable = true;
@@ -20,8 +22,15 @@
 
   # Claude Code expands `${VAR}` in .mcp.json at launch
   programs.claude-code.mcpServers.github = {
-    url = "https://api.githubcopilot.com/mcp";
+    url = githubUrl;
     headers.Authorization = "Bearer \${GITHUB_MCP_PAT}";
+  };
+
+  # OpenCode expands `{env:VAR}` in opencode.json at launch
+  programs.opencode.settings.mcp.github = {
+    type = "remote";
+    url = githubUrl;
+    headers.Authorization = "Bearer {env:GITHUB_MCP_PAT}";
   };
 
   programs.zsh.initContent = ''

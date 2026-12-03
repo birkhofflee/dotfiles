@@ -6,7 +6,7 @@
 # */skills/rex), terminal-browser's self-linked */skills/terminal-browser
 # and home-manager's plugins in .claude/skills.
 #
-# ~/.agents/skills is read by Codex, Cursor and Gemini CLI; Claude
+# ~/.agents/skills is read by Codex, OpenCode, Cursor and Gemini CLI; Claude
 # Code only reads ~/.claude/skills.
 { inputs, pkgs, ... }:
 let
