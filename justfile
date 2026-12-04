@@ -152,7 +152,7 @@ cache-darwin:
 
 # Unlike cache-darwin this keeps the private paths, because the cache is reachable only from
 # the LAN and the tailnet, and keeps what cache.nixos.org already has, so a bootstrap does not
-# depend on it. Not a daily substituter: see "Binary Caches" in CLAUDE.md.
+# depend on it. For the bootstrap command, see README.md.
 
 # Push the full darwin closure to the self-hosted Attic cache, for bootstrapping a new Mac
 [group('cache')]
