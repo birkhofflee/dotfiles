@@ -194,4 +194,3 @@ cache-determinate:
       | xargs nix path-info --recursive \
       | cachix push birkhoff
   '"
-

@@ -605,6 +605,22 @@
         "type": "github"
       }
     },
+    "ponytail-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795314718,
+        "narHash": "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=",
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "rev": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "type": "github"
+      }
+    },
     "rex": {
       "inputs": {
         "nixpkgs": [
@@ -660,6 +676,7 @@
         "nix-index-database": "nix-index-database",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "paper-search-mcp": "paper-search-mcp",
+        "ponytail-skill": "ponytail-skill",
         "rex": "rex",
         "rex-typst": "rex-typst",
         "secrets": "secrets",

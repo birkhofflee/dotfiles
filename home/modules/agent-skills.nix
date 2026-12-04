@@ -54,6 +54,7 @@ in
       tw-formal-writing = sourceInSkills "tw-formal-writing-skills";
       security-audit = sourceInSkills "security-audit-skill";
       modern-web-guidance = sourceInSkills "modern-web-guidance-skills";
+      ponytail = sourceInSkills "ponytail-skill";
       paper-search.input = "paper-search-mcp";
     };
 
@@ -71,6 +72,7 @@ in
       "security-audit" # cloudflare/security-audit-skill
       # GoogleChrome/modern-web-guidance; its chrome-extensions skill is left out.
       "modern-web-guidance"
+      "ponytail"
     ];
 
     skills.explicit = {
