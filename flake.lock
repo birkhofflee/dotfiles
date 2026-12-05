@@ -71,6 +71,22 @@
         "type": "github"
       }
     },
+    "chrome-cdp-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1778184524,
+        "narHash": "sha256-HfhqpcqNUTsGx0n9c/hkuC8U0RONDNZDnY4t6fbnM7s=",
+        "owner": "birkhofflee",
+        "repo": "chrome-cdp-skill",
+        "rev": "6da1d6fa121a8894d94c49629743ee4437f1a21c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "birkhofflee",
+        "repo": "chrome-cdp-skill",
+        "type": "github"
+      }
+    },
     "claude-code-nix": {
       "inputs": {
         "nixpkgs": [
@@ -691,6 +707,7 @@
         "academic-research-skills": "academic-research-skills",
         "agenix": "agenix",
         "agent-skills": "agent-skills",
+        "chrome-cdp-skill": "chrome-cdp-skill",
         "claude-code-nix": "claude-code-nix",
         "cloudflare-skills": "cloudflare-skills",
         "deploy-rs": "deploy-rs",

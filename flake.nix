@@ -132,6 +132,10 @@
       url = "github:jdevalk/specification.website";
       flake = false;
     };
+    chrome-cdp-skill = {
+      url = "github:birkhofflee/chrome-cdp-skill";
+      flake = false;
+    };
     # A Claude Code plugin rather than plain skills (see home/modules/agent-skills.nix)
     academic-research-skills = {
       url = "github:Imbad0202/academic-research-skills";

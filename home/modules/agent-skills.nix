@@ -53,6 +53,7 @@ in
       security-audit = sourceInSkills "security-audit-skill";
       modern-web-guidance = sourceInSkills "modern-web-guidance-skills";
       ponytail = sourceInSkills "ponytail-skill";
+      chrome-cdp = sourceInSkills "chrome-cdp-skill";
       diagram-design = sourceInSkills "diagram-design-skill";
       make-interfaces-feel-better = sourceInSkills "make-interfaces-feel-better-skill";
       paper-search.input = "paper-search-mcp";
@@ -86,6 +87,7 @@ in
       "diagram-design"
       "make-interfaces-feel-better"
       "specification-website" # jdevalk/specification.website
+      "chrome-cdp" # birkhofflee/chrome-cdp-skill (fork with Helium support); runs cdp.mjs with node
     ];
 
     skills.explicit = {

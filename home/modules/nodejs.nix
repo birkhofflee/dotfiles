@@ -2,6 +2,7 @@
 {
   home.packages = with pkgs; [
     nodejs
+    bun
   ];
 
   home.file.".npmrc".text = ''
