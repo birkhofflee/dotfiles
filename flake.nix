@@ -84,14 +84,6 @@
       url = "github:nutlope/hallmark";
       flake = false;
     };
-    improve-skills = {
-      url = "github:shadcn/improve";
-      flake = false;
-    };
-    seedex-skills = {
-      url = "github:wishworldbetter/seedex-skills";
-      flake = false;
-    };
     vocabulary-skills = {
       url = "github:index-how/vocabulary";
       flake = false;
@@ -122,6 +114,22 @@
     };
     ponytail-skill = {
       url = "github:DietrichGebert/ponytail";
+      flake = false;
+    };
+    humanlayer-skills = {
+      url = "github:humanlayer/skills";
+      flake = false;
+    };
+    diagram-design-skill = {
+      url = "github:cathrynlavery/diagram-design";
+      flake = false;
+    };
+    make-interfaces-feel-better-skill = {
+      url = "github:jakubkrehel/make-interfaces-feel-better";
+      flake = false;
+    };
+    specification-website-skill = {
+      url = "github:jdevalk/specification.website";
       flake = false;
     };
     # A Claude Code plugin rather than plain skills (see home/modules/agent-skills.nix)

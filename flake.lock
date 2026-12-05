@@ -187,6 +187,22 @@
         "url": "https://install.determinate.systems/determinate-nixd/tag/v3.24.4/x86_64-linux"
       }
     },
+    "diagram-design-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796168753,
+        "narHash": "sha256-9HOfOY14dBmv49oUBs8ETZCcRTaBf0+kA8X+/5r8uEE=",
+        "owner": "cathrynlavery",
+        "repo": "diagram-design",
+        "rev": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cathrynlavery",
+        "repo": "diagram-design",
+        "type": "github"
+      }
+    },
     "emil-skills": {
       "flake": false,
       "locked": {
@@ -371,19 +387,35 @@
         "type": "github"
       }
     },
-    "improve-skills": {
+    "humanlayer-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1789212568,
-        "narHash": "sha256-czQV2LzhVddiT6kz0Wf3z+hHqGBgl4Zh/qw6hN3qEQw=",
-        "owner": "shadcn",
-        "repo": "improve",
-        "rev": "cac56e1ebd3c279aa9153616cfeac7b174ab90f9",
+        "lastModified": 1793567589,
+        "narHash": "sha256-ZuDObFjOFAahsvrxqDbL9FHrMVWx6Lnh5dttdsW+czo=",
+        "owner": "humanlayer",
+        "repo": "skills",
+        "rev": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
         "type": "github"
       },
       "original": {
-        "owner": "shadcn",
-        "repo": "improve",
+        "owner": "humanlayer",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
+    "make-interfaces-feel-better-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796171713,
+        "narHash": "sha256-PDbcGknKwJA4SVFL15PAOI9Po5JNBZmxkxWK4sCJBPw=",
+        "owner": "jakubkrehel",
+        "repo": "make-interfaces-feel-better",
+        "rev": "7e2fab591128e6d41fa03e04f4a4926136c0b3cf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jakubkrehel",
+        "repo": "make-interfaces-feel-better",
         "type": "github"
       }
     },
@@ -663,13 +695,15 @@
         "cloudflare-skills": "cloudflare-skills",
         "deploy-rs": "deploy-rs",
         "determinate": "determinate",
+        "diagram-design-skill": "diagram-design-skill",
         "emil-skills": "emil-skills",
         "find-skills": "find-skills",
         "git-hooks": "git-hooks",
         "hallmark-skills": "hallmark-skills",
         "helix": "helix",
         "home-manager": "home-manager",
-        "improve-skills": "improve-skills",
+        "humanlayer-skills": "humanlayer-skills",
+        "make-interfaces-feel-better-skill": "make-interfaces-feel-better-skill",
         "mattpocock-skills": "mattpocock-skills",
         "modern-web-guidance-skills": "modern-web-guidance-skills",
         "nix-darwin": "nix-darwin",
@@ -681,7 +715,7 @@
         "rex-typst": "rex-typst",
         "secrets": "secrets",
         "security-audit-skill": "security-audit-skill",
-        "seedex-skills": "seedex-skills",
+        "specification-website-skill": "specification-website-skill",
         "tw-formal-writing-skills": "tw-formal-writing-skills",
         "vocabulary-skills": "vocabulary-skills"
       }
@@ -741,19 +775,19 @@
         "type": "github"
       }
     },
-    "seedex-skills": {
+    "specification-website-skill": {
       "flake": false,
       "locked": {
-        "lastModified": 1779371566,
-        "narHash": "sha256-0SiCvi8/PQkJQuGTBskQekkNiBrWf/NFJbihOMf4AxA=",
-        "owner": "wishworldbetter",
-        "repo": "seedex-skills",
-        "rev": "00155070fcf4617c9f4f96d54a2e07c40a7995ce",
+        "lastModified": 1796375778,
+        "narHash": "sha256-AVmGe0zuAWUeCPcFb6dR5GQfxpcb0YKzn0Pz8KA87Jg=",
+        "owner": "jdevalk",
+        "repo": "specification.website",
+        "rev": "1199b483b019a9150a7efe60620e573209c35fab",
         "type": "github"
       },
       "original": {
-        "owner": "wishworldbetter",
-        "repo": "seedex-skills",
+        "owner": "jdevalk",
+        "repo": "specification.website",
         "type": "github"
       }
     },

@@ -46,8 +46,6 @@ in
       emil = sourceInSkills "emil-skills";
       cloudflare = sourceInSkills "cloudflare-skills";
       hallmark = sourceInSkills "hallmark-skills";
-      improve = sourceInSkills "improve-skills";
-      seedex = sourceInSkills "seedex-skills";
       vocabulary = sourceInSkills "vocabulary-skills";
       find-skills = sourceInSkills "find-skills";
       mattpocock = sourceInSkills "mattpocock-skills";
@@ -55,24 +53,39 @@ in
       security-audit = sourceInSkills "security-audit-skill";
       modern-web-guidance = sourceInSkills "modern-web-guidance-skills";
       ponytail = sourceInSkills "ponytail-skill";
+      diagram-design = sourceInSkills "diagram-design-skill";
+      make-interfaces-feel-better = sourceInSkills "make-interfaces-feel-better-skill";
       paper-search.input = "paper-search-mcp";
+      humanlayer = {
+        input = "humanlayer-skills";
+        subdir = "plugins";
+      };
+      specification-website = {
+        input = "specification-website-skill";
+        subdir = "public/.well-known/agent-skills";
+      };
+      # Skills written in this repo, one directory per skill.
+      local.path = ./agent-skills;
     };
 
     skills.enableAll = [
       "emil"
       "cloudflare"
       "hallmark"
-      "improve"
       "vocabulary"
     ];
 
     skills.enable = [
-      "spark" # wishworldbetter/seedex-skills
       "tw-formal-writing" # Imbad0202/tw-formal-writing
       "security-audit" # cloudflare/security-audit-skill
       # GoogleChrome/modern-web-guidance; its chrome-extensions skill is left out.
       "modern-web-guidance"
       "ponytail"
+      # The installed style guide is read-only; brand it with a saved profile in
+      # ~/.diagram-design/profiles and a project .diagram-design marker instead.
+      "diagram-design"
+      "make-interfaces-feel-better"
+      "specification-website" # jdevalk/specification.website
     ];
 
     skills.explicit = {
@@ -104,6 +117,16 @@ in
         from = "paper-search";
         path = "claude-code";
       };
+      show-me = {
+        from = "humanlayer";
+        path = "show-me/skills/show-me";
+      };
+      improve-claude-md = {
+        from = "humanlayer";
+        path = "improve-claude-md/skills/improve-claude-md";
+        transform = { original, ... }: builtins.replaceStrings [ "CLAUDE.md" ] [ "AGENTS.md" ] original;
+      };
+      bro.from = "local";
     };
 
     targets = {
