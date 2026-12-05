@@ -7,6 +7,7 @@
     # GC to erase our devshell caches.
     #
     # @see https://github.com/direnv/direnv/wiki/Nix
+    # @see https://github.com/nix-community/nix-direnv
     nix-direnv.enable = true;
   };
 
