@@ -159,6 +159,7 @@ in
 
           # LLM
           c = "claude";
+          codex = "codex --approve-for-me";
           oc = "opencode";
           mods = "with_llm mods"; # @see https://github.com/charmbracelet/mods
           files-to-prompt = "uvx files-to-prompt";
