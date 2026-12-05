@@ -144,6 +144,7 @@ in
     # ============================================================================
 
     mods # https://github.com/charmbracelet/mods
+    antigravity-cli # https://antigravity.google
     # ollama
     # aichat
     # gfortran
