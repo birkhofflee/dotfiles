@@ -43,6 +43,10 @@ inputs.home-manager.lib.homeManagerConfiguration {
       # programs.ssh isn't managed here, and the distro's rex package
       # already installs the guard in /etc/ssh/ssh_config.d.
       programs.rex.sshGuard = false;
+      # Rex config for the sessions this box serves; nothing else writes it.
+      xdg.configFile."rex/init.lua".text = ''
+        require("agent-tab").setup()
+      '';
 
       programs.nix-index-database.comma.enable = true;
       targets.genericLinux.enable = true;

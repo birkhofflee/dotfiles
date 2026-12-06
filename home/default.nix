@@ -34,6 +34,7 @@
     ./modules/neovim.nix
     ./modules/nodejs.nix
     ./modules/opencode.nix
+    ./modules/rex-agent-tab.nix
     ./modules/scripts.nix
     ./modules/ssh.nix
     ./modules/starship.nix
