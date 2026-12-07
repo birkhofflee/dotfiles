@@ -16,7 +16,8 @@ function install_ssh_key {
 function notify_osc777() {
     local title="$1"
     local body="$2"
-    printf '\e]777;notify;%s;%s\a' "$title" "$body"
+    # Keep control characters and title separators out of the OSC fields.
+    printf '\e]777;notify;%s;%s\a' "${title//[[:cntrl:];]/ }" "${body//[[:cntrl:]]/ }"
 }
 
 # Output the image data in clipboard to stdout.
@@ -48,16 +49,7 @@ function impaste {
 
 # Timer from terminal with a notification on completion
 function timer {
-  if [[ "$OSTYPE" == darwin* ]]; then
-    # macOS: use terminal-notifier
-    command termdown "$@" && terminal-notifier -message "Time's up" -title "Termdown" -ignoreDnD -group termdown -sound Glass
-  elif command -v notify-send &> /dev/null; then
-    # Linux: use notify-send
-    command termdown "$@" && notify-send -u normal "Termdown" "Time's up"
-  else
-    echo "Error: timer requires terminal-notifier (macOS) or notify-send (Linux)" >&2
-    return 1
-  fi
+  command termdown "$@" && notify_osc777 "Termdown" "Time's up"
 }
 
 # Clone repo and cd into it

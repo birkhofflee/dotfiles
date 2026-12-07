@@ -274,6 +274,5 @@ in
     supercharge # packages/supercharge.nix https://sindresorhus.com/supercharge
     pngpaste # https://github.com/jcsalterego/pngpaste
     create-dmg # https://github.com/create-dmg/create-dmg
-    terminal-notifier # https://github.com/julienXX/terminal-notifier
   ];
 }

@@ -34,7 +34,6 @@
     yaml-language-server
 
     # ── Desktop utilities ──────────────────────────────────────────────────
-    libnotify # provides notify-send (required by zsh-auto-notify)
     xdg-utils
   ];
 

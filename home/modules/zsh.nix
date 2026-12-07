@@ -87,7 +87,6 @@ in
           ec = "pbpaste | $EDITOR -";
           cpwd = "pwd | pbcopy";
           yoink = "open -a Yoink";
-          a = "terminal-notifier -sound default -message 'Command complete' -title 'Shell'";
           afk = "/System/Library/CoreServices/Menu Extras/User.menu/Contents/Resources/CGSession -suspend";
           pubkey = "cat ~/.ssh/id_ed25519.pub | pbcopy | echo '=> Public key (ed25519) copied to pasteboard.'";
           sshkey = "pubkey";
@@ -398,12 +397,15 @@ in
     ]
     ++ lib.optional hasDesktop {
       name = "auto-notify";
-      src = pkgs.fetchFromGitHub {
-        # https://github.com/MichaelAquilina/zsh-auto-notify
-        owner = "MichaelAquilina";
-        repo = "zsh-auto-notify";
-        rev = "b51c934d88868e56c1d55d0a2a36d559f21cb2ee";
-        sha256 = "sha256-s3TBAsXOpmiXMAQkbaS5de0t0hNC1EzUUb0ZG+p9keE=";
+      src = pkgs.applyPatches {
+        src = pkgs.fetchFromGitHub {
+          # https://github.com/MichaelAquilina/zsh-auto-notify
+          owner = "MichaelAquilina";
+          repo = "zsh-auto-notify";
+          rev = "b51c934d88868e56c1d55d0a2a36d559f21cb2ee";
+          sha256 = "sha256-s3TBAsXOpmiXMAQkbaS5de0t0hNC1EzUUb0ZG+p9keE=";
+        };
+        patches = [ ./patches/zsh-auto-notify-osc777.patch ];
       };
     }
     ++ [
