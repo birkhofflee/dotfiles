@@ -41,7 +41,4 @@ in
   programs.zsh.initContent = ''
     source "${config.home.homeDirectory}/.shell/llm.zsh"
   '';
-
-  # convert image to markdown
-  xdg.configFile."llm/templates/md.yaml".source = ./llm/templates/md.yaml;
 }
