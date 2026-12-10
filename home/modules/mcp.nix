@@ -27,6 +27,14 @@ in
     headers.Authorization = "Bearer {env:GITHUB_MCP_PAT}";
   };
 
+  # Tencent Cloud web search. Claude Code has its own user-scoped entry in
+  # ~/.claude.json, reading the same variable.
+  programs.opencode.settings.mcp.yuanbao-websearch-mcp = {
+    type = "remote";
+    url = "https://api.wsa.cloud.tencent.com/Mcp";
+    headers.Authorization = "Bearer {env:WSA_API_KEY}";
+  };
+
   programs.zsh.initContent = ''
     # MCP auth tokens (agenix, see secrets/mcp-env.age)
     [[ -f "$HOME/.config/mcp/secrets.env" ]] && source "$HOME/.config/mcp/secrets.env"
