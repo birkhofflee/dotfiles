@@ -1,16 +1,13 @@
 let
-  inherit (import ../lib/keys.nix) ale nixos-desktop-01;
+  inherit (import ../lib/keys.nix) ale nixos-desktop-01 nixos-server-01;
   myHosts = [
     ale
     nixos-desktop-01
   ];
 in
-# nixos-server-01's host key is deliberately absent. That host is configured
-# from ~/Documents/Infrastructure/Homelab, which carries its credentials as
-# plain files under secrets/ rather than agenix, so nothing here needs to be
-# decryptable by it. The five secrets it was the only consumer of
-# (cachix-token, cloudflared-creds, rybbit-auth-secret, jupyter-token,
-# apex-discord-bot) were removed along with the host.
+# nixos-server-01 is configured from the Homelab repo, which keeps its service
+# credentials as plain files under its own secrets/. It only needs mcp-env from
+# here, so it is a recipient of nothing else.
 {
   "tailscale-authkey.age" = {
     publicKeys = myHosts;
@@ -25,6 +22,7 @@ in
   "mcp-env.age" = {
     publicKeys = [
       ale
+      nixos-server-01
     ];
     armor = true;
   };

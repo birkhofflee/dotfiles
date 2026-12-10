@@ -2,7 +2,7 @@
 #
 # Each client uses its own variable syntax for auth headers. The tokens live in
 # secrets/mcp-env.age (agenix), decrypted to ~/.config/mcp/secrets.env on AlexMBP
-# and exported by zsh.
+# and nixos-server-01 (wired up in the Homelab repo), and exported by zsh.
 { lib, pkgs, ... }:
 let
   githubUrl = "https://api.githubcopilot.com/mcp";
