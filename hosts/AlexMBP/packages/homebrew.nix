@@ -31,6 +31,7 @@
       "handbrake-app"
       "helium-browser"
       "heptabase"
+      "hermes-desktop"
       "heynote"
       "iina"
       "imageoptim"
