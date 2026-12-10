@@ -269,8 +269,8 @@ function b2upload() {
   fi
 
   local -x AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_ENDPOINT_URL AWS_DEFAULT_REGION
-  AWS_ACCESS_KEY_ID=$(op read "op://Private/B2 Application Key/keyID") || return 1
-  AWS_SECRET_ACCESS_KEY=$(op read "op://Private/B2 Application Key/applicationKey") || return 1
+  AWS_ACCESS_KEY_ID=$(op read "op://Personal/B2 Application Key/keyID") || return 1
+  AWS_SECRET_ACCESS_KEY=$(op read "op://Personal/B2 Application Key/applicationKey") || return 1
   AWS_ENDPOINT_URL=https://s3.us-west-002.backblazeb2.com
   AWS_DEFAULT_REGION=us-west-002
 

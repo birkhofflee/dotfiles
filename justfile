@@ -121,7 +121,7 @@ update-input input:
 [group('secrets')]
 [working-directory: 'secrets']
 edit-secret secret_file:
-  agenix -e {{secret_file}} --identity <(op read 'op://Private/id_ed25519/private key?ssh-format=openssh') && git add "{{secret_file}}"
+  agenix -e {{secret_file}} --identity <(op read 'op://Personal/id_ed25519/private key?ssh-format=openssh') && git add "{{secret_file}}"
 
 # Rekey all secrets.
 [group('secrets')]
@@ -133,7 +133,7 @@ rekey:
   umask 077
   identity=$(mktemp)
   trap 'rm -f "$identity"' EXIT
-  op read 'op://Private/id_ed25519/private key?ssh-format=openssh' > "$identity"
+  op read 'op://Personal/id_ed25519/private key?ssh-format=openssh' > "$identity"
   agenix -r --identity "$identity"
 
 # Push darwin build artifacts to cachix, minus anything from the private `secrets` input

@@ -3,7 +3,7 @@
 set -euo pipefail
 
 export OPENAI_API_URL=https://openrouter.ai/api/v1
-export OPENAI_API_KEY=$(op read 'op://Private/OpenRouter API Key/credential')
+export OPENAI_API_KEY=$(op read 'op://Personal/OpenRouter API Key/credential')
 export OPENAI_MODEL=google/gemini-3-flash-preview
 
 # Color codes for output
