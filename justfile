@@ -43,6 +43,21 @@ default:
 format:
   nix fmt
 
+# Is the WSL box's CUDA llama.cpp in cache.nixos-cuda.org? Checks the locked
+# nixpkgs-cuda, or a candidate nixpkgs revision (`just cuda-cache-check <rev>`)
+# before `nix flake update nixpkgs-cuda`. The config must match
+# hosts/wsl/llama-server.nix, or the store path won't be the one the cache built.
+[group('code-quality')]
+cuda-cache-check rev="":
+  #!/usr/bin/env bash
+  set -euo pipefail
+  if [ -n "{{rev}}" ]; then src='builtins.getFlake "github:NixOS/nixpkgs/{{rev}}"'
+  else src='(builtins.getFlake (toString ./.)).inputs.nixpkgs-cuda'; fi
+  out=$(nix eval --raw --impure --expr "(import ($src) { system = \"x86_64-linux\"; config = { allowUnfree = true; cudaSupport = true; }; }).llama-cpp.outPath")
+  hash=$(basename "$out" | cut -d- -f1)
+  if curl -sfo /dev/null "https://cache.nixos-cuda.org/$hash.narinfo"; then echo "cached: $out"
+  else echo "NOT cached, would compile locally: $out"; exit 1; fi
+
 # Runs the pre-commit hooks (nixfmt, deadnix, statix) against every tracked file
 [group('code-quality')]
 lint:

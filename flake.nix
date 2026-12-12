@@ -13,12 +13,14 @@
       "https://helix.cachix.org"
       "https://birkhoff.cachix.org"
       "https://claude-code.cachix.org"
+      "https://cache.nixos-cuda.org"
     ];
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "helix.cachix.org-1:ejp9KQpR1FBI2onstMQ34yogDm4OgU2ru6lIwPvuCVs="
       "birkhoff.cachix.org-1:m7WmdU7PKc6fsKedC278lhLtiqjz6ZUJ6v2nkVGyJjQ="
       "claude-code.cachix.org-1:YeXf2aNu7UTX8Vwrze0za1WEDS+4DuI2kVeWEE4fsRk="
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
     ];
   };
 
@@ -26,6 +28,13 @@
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
 
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
+    # CUDA builds (llama.cpp on the WSL box; see hosts/wsl/llama-server.nix).
+    # Pinned on its own so it can stay on a revision cache.nixos-cuda.org has
+    # already built: CUDA packages are unfree, so cache.nixos.org never has
+    # them, and a miss means compiling CUDA kernels locally. Before bumping it,
+    # check the cache: `just cuda-cache-check`.
+    nixpkgs-cuda.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     deploy-rs.url = "github:serokell/deploy-rs";
     deploy-rs.inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -276,6 +285,7 @@
           system = "x86_64-linux";
           user = "ale";
           extraModules = [
+            ./hosts/wsl/llama-server.nix
             {
               # Enroll as tag:homelab. A tagged node has no owner, so access
               # comes from the tailnet ACLs, which allowTailnetMembers defers to
