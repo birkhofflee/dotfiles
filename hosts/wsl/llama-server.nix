@@ -2,17 +2,21 @@
 # Qwen4-35B-A3B-Uncensored on the RTX 5080, as a systemd user service (linger is
 # on, so it starts at boot).
 #
-# It listens on 127.0.0.1 only. The tailnet reaches it through the system
-# tailscaled's `serve` proxy (HTTPS, tailnet-only), set up once by hand:
+# It listens on 127.0.0.1 only and the tailnet reaches it as the Tailscale
+# Service svc:llama, https://llama.<tailnet>.ts.net, which the system
+# tailscaled terminates TLS for and proxies here (llama-tailscale-service
+# below). Don't bind 0.0.0.0 instead: WSL runs in mirrored networking mode,
+# which would put the port on the LAN too.
 #
-#   sudo tailscale set --operator=$USER && tailscale serve --bg 8080
+# One-time setup outside this repo:
+#   - `sudo tailscale set --operator=$USER`, so the user service may configure
+#     tailscaled.
+#   - In the tailnet: define svc:llama with endpoint tcp:443, and approve this
+#     host for it (or auto-approve tag:homelab in the policy's autoApprovers).
 #
-# serve's config lives in tailscaled's state, so it survives restarts. Don't bind
-# 0.0.0.0 instead: WSL runs in mirrored networking mode, which would put the
-# port on the LAN too.
-#
-# Clients: base URL https://<this node>.<tailnet>.ts.net/v1, bearer token from
-# ~/.config/llama-server/api-key (generated on first start).
+# Clients: base URL https://llama.<tailnet>.ts.net/v1, bearer token from
+# ~/.config/llama-server/api-key (generated on first start). The same URL
+# without /v1 is llama.cpp's own chat UI; paste the key into its settings.
 {
   inputs,
   pkgs,
@@ -48,6 +52,13 @@ let
   ];
   lora = "Qwen4-35B-A3B-Uncensored-Repair-LoRA.gguf";
   keyFile = "${config.xdg.configHome}/llama-server/api-key";
+
+  serviceName = "svc:llama";
+  # The same mapping as a file for `tailscale serve set-config` would come back
+  # as plain HTTP on port 443 (tailscale/tailscale#18381), so use the flags.
+  serveArgs = "--service=${serviceName} --https=443 http://127.0.0.1:8080";
+  # The distro's CLI, so it always matches the distro's tailscaled.
+  tailscale = "/usr/bin/tailscale";
 
   # Fetches the weights (31 GB, kept out of the store) and creates the API key.
   # `hf download` skips files that are already complete, so this is quick
@@ -141,6 +152,30 @@ in
       RestartSec = 10;
       # The first start downloads 31 GB in ExecStartPre.
       TimeoutStartSec = "2h";
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+
+  # Re-applies svc:llama on every boot and switch: clear, so a changed
+  # mapping replaces the old one instead of clashing with it, then serve, which
+  # also advertises it. Anything else served on the node is left alone.
+  systemd.user.services.llama-tailscale-service = {
+    Unit = {
+      Description = "Advertise llama-server to the tailnet as ${serviceName}";
+      X-Restart-Triggers = [ serveArgs ];
+    };
+    Service = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = [
+        "-${tailscale} serve clear ${serviceName}"
+        "${tailscale} serve ${serveArgs}"
+      ];
+      ExecStop = "${tailscale} serve drain ${serviceName}";
+      # tailscaled is a system unit, which a user unit can't order itself
+      # after; retry until it's up.
+      Restart = "on-failure";
+      RestartSec = 15;
     };
     Install.WantedBy = [ "default.target" ];
   };
