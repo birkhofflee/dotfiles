@@ -1,10 +1,18 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 # Spotlight's Search Privacy list has no nix-darwin option. It lives in the
 # Exclusions array of the Data volume's VolumeConfiguration.plist, which only
 # root can read, and only when the process running activation has Full Disk
-# Access. Entries are added, never removed: an excluded path that no longer
-# exists is harmless.
+# Access.
+#
+# Each generation records the paths it manages. On activation, paths the
+# previous generation managed but this one does not are removed; paths added
+# in System Settings are never touched.
 let
   home = config.users.users.${config.system.primaryUser}.home;
 
@@ -15,33 +23,39 @@ let
     "Library/Application Support/Claude" # Electron cache
     "Library/Application Support/net.imput.helium" # browser profile
   ];
+
+  jq = lib.getExe pkgs.jq;
 in
 {
+  system.systemBuilderCommands = ''
+    echo ${lib.escapeShellArg (builtins.toJSON excluded)} > $out/spotlight-exclusions.json
+  '';
+
   system.activationScripts.postActivation.text = ''
     plist=/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist
-    pb=/usr/libexec/PlistBuddy
 
-    if ! $pb -c "Print" "$plist" >/dev/null 2>&1; then
+    # /run/current-system still points at the previous generation here.
+    old=/run/current-system/spotlight-exclusions.json
+    new=$systemConfig/spotlight-exclusions.json
+
+    if ! /usr/bin/plutil -p "$plist" >/dev/null 2>&1; then
       echo "[!] Spotlight: cannot read $plist; give the terminal Full Disk Access" >&2
     else
-      $pb -c "Print :Exclusions" "$plist" >/dev/null 2>&1 \
-        || $pb -c "Add :Exclusions array" "$plist"
+      current=$(/usr/bin/plutil -extract Exclusions json -o - "$plist" 2>/dev/null || echo '[]')
+      current=$(${jq} -c . <<<"$current")
 
-      current=$($pb -c "Print :Exclusions" "$plist")
-      added=0
+      updated=$(${jq} -c \
+        --slurpfile old <(cat "$old" 2>/dev/null || echo '[]') \
+        --slurpfile new "$new" \
+        '(. - ($old[0] - $new[0])) + ($new[0] - .)' <<<"$current")
 
-      exclude() {
-        if ! printf '%s\n' "$current" | grep -qxF "    $1"; then
-          $pb -c "Add :Exclusions: string \"$1\"" "$plist"
-          echo "[+] Spotlight: excluding $1"
-          added=1
-        fi
-      }
+      if [ "$updated" != "$current" ]; then
+        ${jq} -rn --argjson cur "$current" --argjson upd "$updated" \
+          '(($upd - $cur)[] | "[+] Spotlight: excluding \(.)"),
+           (($cur - $upd)[] | "[-] Spotlight: no longer excluding \(.)")'
+        /usr/bin/plutil -replace Exclusions -json "$updated" "$plist"
 
-      ${lib.concatMapStrings (p: "exclude ${lib.escapeShellArg p}\n") excluded}
-
-      # mds keeps the list in memory; restart it so it rereads the file.
-      if [ "$added" = 1 ]; then
+        # mds keeps the list in memory; restart it so it rereads the file.
         /usr/bin/killall mds >/dev/null 2>&1 || true
       fi
     fi
