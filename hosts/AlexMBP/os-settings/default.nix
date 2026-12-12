@@ -19,5 +19,6 @@ _:
     ./safari.nix
     ./system-apps.nix
     ./third-party-apps.nix
+    ./spotlight.nix
   ];
 }
