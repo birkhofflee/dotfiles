@@ -31,6 +31,8 @@
   home.sessionPath = [
     # Rust
     "${config.home.homeDirectory}/.cargo/bin"
+    # Go
+    "${config.home.sessionVariables.GOPATH}/bin"
     # uv tool
     "${config.home.homeDirectory}/.local/bin"
     # macOS-specific paths
@@ -43,6 +45,9 @@
     # Wireshark
     "/Applications/Wireshark.app/Contents/MacOS"
   ];
+
+  # Out of ~/go; the dot keeps the module cache out of Spotlight.
+  home.sessionVariables.GOPATH = "${config.home.homeDirectory}/Developer/.go";
 
   home.activation = {
     "revealHomeLibraryDirectory" = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
