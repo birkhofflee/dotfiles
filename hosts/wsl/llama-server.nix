@@ -127,8 +127,9 @@ in
         "99"
         "--n-cpu-moe"
         "20"
+        # OpenCode's system prompt and tool schemas alone overflow 32k.
         "--ctx-size"
-        "32768"
+        "65536"
         "--flash-attn"
         "on"
         "--cache-type-k"
