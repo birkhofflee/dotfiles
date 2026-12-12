@@ -13,7 +13,7 @@ CACHIX_COMMAND := "op plugin run -- cachix"
 # licensed font and supercharge is private — and they must never be pushed. "berkeley-mono"
 # also covers berkeley-mono-variable. commit-mono-nf is deliberately absent: it is OFL and
 # fetched from a public GitHub release.
-PRIVATE_PATHS := "berkeley-mono|supercharge"
+PRIVATE_PATHS := "berkeley-mono|supercharge|aiforui-skills"
 
 # nh injects `-o ControlMaster=auto -o ControlPath=/tmp/nh-ssh-<pid>/ssh-%n
 # -o ControlPersist=60` into NIX_SSHOPTS for every `--build-host` run. Its

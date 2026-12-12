@@ -10,6 +10,7 @@
 {
   imports = [
     ./modules/agent-skills.nix
+    ./modules/aiforui-skills.nix
     ./modules/ansible.nix
     ./modules/atuin.nix
     ./modules/bat.nix

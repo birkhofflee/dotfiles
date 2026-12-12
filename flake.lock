@@ -761,10 +761,10 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1784814946,
-        "narHash": "sha256-miqy142ooH2VL7pAOsaLu6fsRw9xaWMCXbbl8RyTgd0=",
+        "lastModified": 1797056738,
+        "narHash": "sha256-LwlX1cIcbgYQrw6xMq76CUsocYHlwBrljfvPQ3MXCVw=",
         "ref": "main",
-        "rev": "eb1e1932b7866ac699411b8e807805e2fd71958e",
+        "rev": "55ed289149301cc2da7ad75a4b6b4e0e073c9e58",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/birkhofflee/dotfiles.secret.git"
